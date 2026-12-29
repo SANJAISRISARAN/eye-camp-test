@@ -31,6 +31,6 @@ Thumbs.db
 .idea/
 *.log
 
-# Large model checkpoints (uncomment if not using Git LFS)
-backend/ml/checkpoints/*.pth
+# Large model checkpoints (keep legacy backup excluded to avoid duplicating 90 MB)
+# backend/ml/checkpoints/*.pth
 legacy/models/*.pth
