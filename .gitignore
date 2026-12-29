@@ -1,0 +1,36 @@
+# Environment & secrets
+.env
+*.env
+!.env.example
+.gmail_oauth_token.json
+*.oauth.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Node / Vite
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Generated local outputs
+legacy/outputs/reports/*
+!legacy/outputs/reports/.gitkeep
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Large model checkpoints (uncomment if not using Git LFS)
+backend/ml/checkpoints/*.pth
+legacy/models/*.pth

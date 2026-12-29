@@ -1,0 +1,25 @@
+# Web framework & configuration
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+python-multipart>=0.0.9
+httpx>=0.27.0
+PyJWT[crypto]>=2.8.0
+
+# Machine Learning & Image Processing
+torch>=2.1.0
+torchvision>=0.16.0
+Pillow>=10.0.0
+opencv-python>=4.9.0
+numpy>=1.26.0
+pandas>=2.0.0
+
+# PDF Reporting
+reportlab>=4.1.0
+
+# Optional Supabase Python SDK (REST/Storage integration currently uses httpx directly)
+supabase>=2.5.0
+
+# Testing
+pytest>=8.0.0

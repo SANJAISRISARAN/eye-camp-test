@@ -1,0 +1,2 @@
+Test_Accuracy,Macro_Precision,Macro_Recall,Macro_F1,Macro_ROC_AUC_OVR,Test_Images
+0.7891,0.625,0.589,0.603,0.91840971005676,550

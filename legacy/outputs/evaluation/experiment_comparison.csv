@@ -1,0 +1,7 @@
+Model,Validation Accuracy,Validation Macro F1
+Original ResNet50,0.7782,0.5953
+Class Balanced,0.7436,0.5767
+Smoothed Weights,0.7673,0.5448
+Focal Loss,0.7564,0.561
+Targeted Augmentation,0.7473,0.4502
+Frozen Feature Extractor,0.7291,0.4907

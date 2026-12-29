@@ -1,0 +1,14 @@
+-- RetinaScreen AI — seed.sql
+-- Intentionally contains NO fabricated patient records.
+--
+-- After creating your first real administrator account through Supabase Auth:
+--   1. Register via the frontend (/register) or Supabase Dashboard -> Authentication -> Users.
+--   2. Promote that account to 'admin' in the SQL Editor (replace the email):
+--
+--      update public.profiles
+--      set role = 'admin',
+--          full_name = 'System Administrator'
+--      where email = 'admin@yourclinic.example';
+--
+-- All newly signed-up accounts automatically default to role = 'doctor' via
+-- the `on_auth_user_created` database trigger.
