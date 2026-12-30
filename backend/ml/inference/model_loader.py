@@ -13,6 +13,7 @@ Always loads with:
 
 from __future__ import annotations
 
+import gc
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -124,6 +125,11 @@ def load_checkpoint(
 
     total_params = sum(p.numel() for p in model.parameters())
     file_size_mb = path.stat().st_size / (1024 * 1024)
+    state_dict_key_count = len(state_dict)
+
+    # Free temporary deserialized checkpoint tensors immediately (helps low-RAM hosts)
+    del raw_checkpoint, state_dict
+    gc.collect()
 
     metadata: dict[str, Any] = {
         "model_path": str(path),
@@ -132,7 +138,7 @@ def load_checkpoint(
         "architecture": "ResNet50",
         "classifier_head": "Sequential(Dropout(p=0.5), Linear(2048, 5))",
         "num_classes": NUM_CLASSES,
-        "state_dict_keys": len(state_dict),
+        "state_dict_keys": state_dict_key_count,
         "total_parameters": total_params,
         "file_size_mb": round(file_size_mb, 2),
         "device": str(device).upper(),

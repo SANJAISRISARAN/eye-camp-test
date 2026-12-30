@@ -1,0 +1,77 @@
+# RetinaScreen AI — Render Blueprint (No Docker, No Gmail OAuth, Existing Supabase)
+# Active AI model: PyTorch ResNet50 (backend/ml/checkpoints/original_resnet50_final.pth)
+
+services:
+  # 1. FastAPI Backend (Python Web Service)
+  - type: web
+    name: retinascreen-ai-backend
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: backend
+    buildCommand: pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir -r requirements-render.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: APP_NAME
+        value: RetinaScreen AI API
+      - key: APP_VERSION
+        value: "2.0.0"
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: API_V1_PREFIX
+        value: /api/v1
+      - key: MODEL_PATH
+        value: ml/checkpoints/original_resnet50_final.pth
+      - key: MODEL_VERSION
+        value: resnet50-original-v1
+      - key: TORCH_DEVICE
+        value: cpu
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "10"
+      - key: SUPABASE_IMAGES_BUCKET
+        value: retinal-images
+      - key: SUPABASE_REPORTS_BUCKET
+        value: screening-reports
+      - key: SIGNED_URL_EXPIRY_SECONDS
+        value: "3600"
+      - key: ORGANIZATION_NAME
+        value: RetinaScreen AI Clinical Platform
+      # Set these manually in the Render Dashboard (NEVER commit secrets to YAML)
+      - key: CORS_ORIGINS
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+
+  # 2. React + Vite Frontend (Render Static Site)
+  - type: web
+    name: retinascreen-ai-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      # Set these manually in the Render Dashboard
+      # VITE_API_BASE_URL must end with /api/v1 (e.g., https://retinascreen-ai-backend.onrender.com/api/v1)
+      - key: VITE_API_BASE_URL
+        sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
